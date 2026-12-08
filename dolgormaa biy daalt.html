@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="UTF-8"><title>Бөмбөг хаана вэ?</title>
+<style>
+  #cups { margin-top: 90px; }
+  .slot { display: inline-block; position: relative; width: 120px; height: 150px; margin: 0 12px; }
+  .ball { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 38px; visibility: hidden; }
+  .cup { position: absolute; bottom: 0; width: 120px; height: 130px; cursor: pointer; background: #e11d48;
+         clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); transition: 0.5s; z-index: 2; }
+  .up { transform: translateY(-80px); }
+</style></head>
+<body style="font-family: Arial; text-align: center; margin-top: 40px;">
+  <h2>🎯 Бөмбөг хаана вэ?</h2>
+  <div id="cups"></div>
+  <h3 id="msg"></h3>
+  <button onclick="newRound()">🔄 Дахин тоглох</button>
+  <p id="stars"></p><p id="history"></p><p id="score"></p>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const names = ["1-р аяга", "2-р аяга", "3-р аяга"];
+  const score = { win: 0, lose: 0 };
+  let history = [], finished = false, ball = Math.floor(Math.random() * 3);
+  names.forEach(function (name, i) {
+    $("cups").innerHTML += `<div class='slot'><span class='ball' id='b${i}'>⚽</span>` +
+                           `<div class='cup' id='c${i}' onclick='pick(${i})'></div></div>`;
+  });
+  function pick(i) {
+    if (finished) return;
+    finished = true;
+    const win = i === ball;
+    win ? score.win++ : score.lose++;
+    history.push(win ? "✅" : "❌");
+    $("msg").textContent = win ? "🎉 Зөв!" : "😞 Буруу. Бөмбөг " + names[ball] + " дотор байсан";
+    $("c" + i).classList.add("up");
+    $("c" + ball).classList.add("up");
+    $("b" + ball).style.visibility = "visible";
+    show();
+  }
+
+  function newRound() {
+    ball = Math.floor(Math.random() * 3);
+    finished = false;
+    $("msg").textContent = "";
+    for (let i = 0; i < 3; i++) {                      
+      $("c" + i).classList.remove("up");
+      $("b" + i).style.visibility = "hidden";
+    }
+  }
+</script>
+</body></html>
